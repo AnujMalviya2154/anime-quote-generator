@@ -9,6 +9,12 @@
 
 <br />
 
+<div align="center">
+  <img src="assets/demo.webp" alt="Anime Quote Generator Demo" width="600" />
+</div>
+
+<br />
+
 ## 🌟 Overview
 This project was built to explore and demonstrate the integration of external third-party APIs into a full-stack Node.js environment. It goes beyond a simple API wrapper by focusing on a **premium user experience**, featuring modern UI/UX design principles like glassmorphism, fluid animations, and robust error handling.
 
