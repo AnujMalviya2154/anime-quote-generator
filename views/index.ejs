@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anime Quote Generator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="background-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="container">
+    <h1>Anime Quote Generator</h1>
+
+    <div class="quote-box" data-quote="<%= quote.quote %>" data-author="<%= quote.character %>">
+      <div class="quote-content">
+        <p class="quote">“<%= quote.quote %>”</p>
+        <div class="character-info">
+          <span class="character"><%= quote.character %></span>
+          <span class="anime"><%= quote.anime %></span>
+        </div>
+      </div>
+    </div>
+
+    <form action="/" method="GET" class="new-quote-form">
+      <div class="actions">
+        <button type="button" class="btn btn-icon" id="copy-btn" title="Copy Quote" aria-label="Copy Quote">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+        <button type="submit" class="btn" id="new-quote-btn">
+          <span class="btn-text">Get Another Quote</span>
+        </button>
+      </div>
+    </form>
+
+    <p class="shortcut-hint">Press <kbd>Space</kbd> for a new quote</p>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const form = document.querySelector('.new-quote-form');
+    const btn = document.getElementById('new-quote-btn');
+    const btnText = btn.querySelector('.btn-text');
+    const quoteBox = document.querySelector('.quote-box');
+    const copyBtn = document.getElementById('copy-btn');
+    const toast = document.getElementById('toast');
+    
+    // Copy to clipboard
+    const quoteText = quoteBox.dataset.quote;
+    const quoteAuthor = quoteBox.dataset.author;
+    
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(`"${quoteText}" — ${quoteAuthor}`);
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    });
+
+    // Form submission
+    form.addEventListener('submit', function() {
+      btn.disabled = true;
+      copyBtn.disabled = true;
+      btnText.innerHTML = '<span class="spinner"></span> Loading...';
+      quoteBox.style.opacity = '0.4';
+    });
+
+    // Spacebar shortcut
+    document.addEventListener('keydown', function(e) {
+      if (e.code === 'Space' && document.activeElement !== btn && document.activeElement !== copyBtn) {
+        e.preventDefault(); // Prevent page scroll
+        if (!btn.disabled) {
+          btn.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
