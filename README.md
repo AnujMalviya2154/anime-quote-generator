@@ -10,13 +10,18 @@
 <br />
 
 <div align="center">
-  <img src="assets/demo.webp" alt="Anime Quote Generator Demo" width="600" />
+  <img src="assets/screenshot-1.png" alt="Anime Quote Generator Default State" width="45%" />
+  &nbsp;
+  <img src="assets/screenshot-2.png" alt="Anime Quote Generator Loading State" width="45%" />
 </div>
 
 <br />
 
 ## 🌟 Overview
 This project was built to explore and demonstrate the integration of external third-party APIs into a full-stack Node.js environment. It goes beyond a simple API wrapper by focusing on a **premium user experience**, featuring modern UI/UX design principles like glassmorphism, fluid animations, and robust error handling.
+
+> [!WARNING]
+> **API Rate Limit Notice**: The free tier of the [AnimeChan API](https://animechan.io/) currently supports only **5 requests per hour** per IP address. If you exceed this limit, the application will gracefully fall back to a cached quote or display a friendly error message until the limit resets.
 
 ## ✨ Features
 - **External API Integration:** Seamlessly fetches random anime quotes using the [AnimeChan API](https://animechan.io/).
